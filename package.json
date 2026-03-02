@@ -1,7 +1,7 @@
 {
   "name": "sync-container-handler",
   "version": "1.0.0",
-  "description": "A TypeScript Express server that checks Docker container status via GraphQL and redirects to sync.havre.dev",
+  "description": "A TypeScript Express server that checks Docker container status via GraphQL and redirects",
   "main": "dist/app.js",
   "scripts": {
     "build": "tsc",
@@ -10,15 +10,15 @@
     "watch": "tsc -w"
   },
   "dependencies": {
-    "dotenv": "^17.2.2",
-    "express": "^5.1.0",
-    "graphql": "^16.11.0",
-    "graphql-request": "^7.2.0"
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "graphql": "^16.13.0",
+    "graphql-request": "^7.4.0"
   },
   "devDependencies": {
-    "@types/express": "^4.17.23",
-    "@types/node": "^20.19.17",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.3.3",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.2"
+    "typescript": "^5.9.3"
   }
 }
