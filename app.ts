@@ -111,7 +111,7 @@ app.get('/', async (req: Request, res: Response) => {
 
         if (container && container.state === 'RUNNING') {
             console.log(`${new Date().toLocaleString()} - Container is already running.`);
-            return res.redirect('/');
+            return res.redirect('/?started');
         } else if (container) {
             console.log(`${new Date().toLocaleString()} - Container is not running. Attempting to start...`);
             const startSuccess = await startContainer(container.id);
@@ -125,7 +125,7 @@ app.get('/', async (req: Request, res: Response) => {
                 }, TIMEOUT_DURATION);
                 console.log(`${new Date().toLocaleString()} - Container started successfully.`);
                 await new Promise(resolve => setTimeout(resolve, 5000));
-                return res.redirect('/');
+                return res.redirect('/?started');
             } else {
                 console.error(`${new Date().toLocaleString()} - Failed to start container`);
                 return res.status(500).json({
