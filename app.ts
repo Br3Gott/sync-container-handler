@@ -25,7 +25,6 @@ const graphqlClient = new GraphQLClient(GRAPHQL_ENDPOINT, {
     headers: { 'x-api-key': process.env.API_KEY || '' }
 });
 const TIMEOUT_DURATION = parseInt(process.env.TIMEOUT_DURATION || '30') * 60 * 1000; // Default: 30 minutes
-const COOKIE_NAME = process.env.COOKIE_NAME || 'containerStarted';
 
 // Track when container was started
 let containerStartTime: number | null = null;
