@@ -1,22 +1,24 @@
-FROM node:22-alpine AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
-COPY package*.json ./
+RUN corepack enable
 
-RUN npm ci
+COPY package.json pnpm-lock.yaml ./
+
+RUN pnpm ci
 
 COPY . .
 
-RUN npm run build
+RUN pnpm build
 
-FROM node:22-alpine AS production
+FROM node:24-alpine AS production
 
 WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm ci --only=production && npm cache clean --force
+RUN pnpm install --prod
 
 COPY --from=builder /app/dist ./dist
 
@@ -29,4 +31,4 @@ USER nodejs
 EXPOSE 3000
 
 ENV NODE_ENV=production
-CMD ["npm", "start"]
+CMD ["pnpm", "start"]

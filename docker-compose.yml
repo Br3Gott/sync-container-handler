@@ -8,4 +8,5 @@ services:
       - CONTAINER_NAME=${CONTAINER_NAME:-/container_name}
       - API_KEY=${API_KEY:-your_api_key}
       - REDIRECT_URL=${REDIRECT_URL:-https://example.com}
+      - TIMEOUT_DURATION=${TIMEOUT_DURATION:-30}
     restart: unless-stopped

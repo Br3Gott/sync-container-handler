@@ -112,12 +112,6 @@ app.get('/', async (req: Request, res: Response) => {
 
         if (container && container.state === 'RUNNING') {
             console.log(`${new Date().toLocaleString()} - Container is already running.`);
-            let cookieDuration = TIMEOUT_DURATION;
-            if (containerStartTime) {
-                const elapsed = Date.now() - containerStartTime;
-                cookieDuration = Math.max(0, TIMEOUT_DURATION - elapsed);
-            }
-            res.cookie(COOKIE_NAME, 'true', { maxAge: cookieDuration });
             return res.redirect('/');
         } else if (container) {
             console.log(`${new Date().toLocaleString()} - Container is not running. Attempting to start...`);
@@ -131,10 +125,8 @@ app.get('/', async (req: Request, res: Response) => {
                     containerStartTime = null;
                 }, TIMEOUT_DURATION);
                 console.log(`${new Date().toLocaleString()} - Container started successfully.`);
-                setTimeout(() => {
-                    res.cookie(COOKIE_NAME, 'true', { maxAge: TIMEOUT_DURATION });
-                    return res.redirect('/');
-                }, 2000);
+                await new Promise(resolve => setTimeout(resolve, 5000));
+                return res.redirect('/');
             } else {
                 console.error(`${new Date().toLocaleString()} - Failed to start container`);
                 return res.status(500).json({
